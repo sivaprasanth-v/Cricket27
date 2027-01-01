@@ -3,222 +3,227 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>IPL 2027 Broadcast Auction & Cricket Game</title>
-<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<title>IPL 2027 3D Cricket Auction & Match</title>
+<script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
+<script src="https://unpkg.com/three@0.160.0/dist/three.min.js"></script>
 <style>
   :root {
-    --bg: #070d1a; --card: #121c33; --accent: #f59e0b; --green: #10b981;
-    --red: #ef4444; --blue: #3b82f6; --text: #f8fafc; --muted: #94a3b8;
+    --bg: #050b16; --card: #0f172a; --card2: #1e293b;
+    --accent: #facc15; --blue: #3b82f6; --green: #22c55e; --red: #ef4444;
+    --text: #f8fafc; --muted: #94a3b8;
   }
-  * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+  * { box-sizing: border-box; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
   body { margin: 0; background: var(--bg); color: var(--text); min-height: 100vh; }
-  .container { max-width: 1160px; margin: 0 auto; padding: 16px; }
-  h1, h2, h3 { margin: 0 0 10px; }
-  .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #243554; padding-bottom: 10px; margin-bottom: 16px; flex-wrap: wrap; gap: 8px; }
-  .badge { background: var(--accent); color: #000; padding: 4px 10px; border-radius: 20px; font-weight: 800; font-size: 12px; }
-  .card { background: var(--card); border: 1px solid #243554; border-radius: 14px; padding: 16px; margin-bottom: 14px; }
-  .grid { display: grid; gap: 14px; }
-  .grid-2 { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
-  .grid-3 { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 14px; }
+  .top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+  h1 { margin: 0; font-size: 1.35rem; color: var(--accent); letter-spacing: 0.4px; }
+  .badge { background: var(--card2); padding: 4px 10px; border-radius: 999px; font-size: 0.78rem; color: var(--muted); }
+  .card { background: var(--card); border: 1px solid #1e293b; border-radius: 14px; padding: 16px; margin-bottom: 12px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  @media (max-width: 760px) { .grid2, .grid3 { grid-template-columns: 1fr; } }
   button {
-    background: var(--blue); color: #fff; border: none; padding: 10px 14px; border-radius: 8px;
-    font-weight: 700; cursor: pointer; transition: 0.15s; font-size: 13px;
+    background: var(--blue); color: #fff; border: none; border-radius: 10px;
+    padding: 10px 14px; font-weight: 700; cursor: pointer; font-size: 0.9rem;
+    transition: transform 0.08s ease, opacity 0.15s;
   }
-  button:hover { filter: brightness(1.12); }
-  button:disabled { opacity: 0.4; cursor: not-allowed; }
-  .btn-gold { background: var(--accent); color: #000; }
-  .btn-green { background: var(--green); color: #000; }
-  .btn-red { background: var(--red); }
+  button:hover { opacity: 0.92; }
+  button:active { transform: scale(0.97); }
+  button:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-gold { background: var(--accent); color: #0b1120; }
+  .btn-green { background: var(--green); color: #052e16; }
+  .btn-red { background: var(--red); color: #fff; }
+  .btn-dark { background: var(--card2); color: var(--text); border: 1px solid #334155; }
   input, select {
-    width: 100%; padding: 9px 12px; border-radius: 8px; border: 1px solid #334155;
-    background: #0b1324; color: #fff; font-size: 13px; margin-bottom: 8px;
+    width: 100%; padding: 10px 12px; border-radius: 10px;
+    border: 1px solid #334155; background: #020617; color: #fff; font-size: 0.95rem;
   }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
   .hidden { display: none !important; }
-  .room-code-box {
-    background: #0b1324; border: 2px dashed var(--accent); padding: 12px; border-radius: 10px;
-    text-align: center; font-size: 24px; letter-spacing: 4px; font-weight: 900; color: var(--accent);
+  .lot-box { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .player-title { font-size: 1.5rem; font-weight: 800; color: #fff; margin: 2px 0; }
+  .jersey-pill { background: var(--accent); color: #090d16; padding: 3px 9px; border-radius: 8px; font-weight: 900; font-size: 0.85rem; }
+  .bid-val { font-size: 2rem; font-weight: 900; color: var(--green); }
+  .squad-list { max-height: 210px; overflow-y: auto; font-size: 0.85rem; color: #cbd5e1; }
+  .squad-item { display: flex; justify-content: space-between; padding: 5px 0; border-bottom: 1px dashed #1e293b; }
+  #threeStage { width: 100%; height: 390px; border-radius: 12px; overflow: hidden; border: 1px solid #334155; background: #061021; }
+  .scorebar {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+    background: linear-gradient(90deg, #0b1933, #172554); border: 1px solid #334155;
+    padding: 10px 14px; border-radius: 12px; margin-bottom: 10px;
   }
-  .player-stage { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; }
-  .photo-frame {
-    width: 165px; height: 205px; border-radius: 14px; overflow: hidden; position: relative;
-    border: 2px solid rgba(255,255,255,0.25); box-shadow: 0 10px 24px rgba(0,0,0,0.45);
-    display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 900;
-  }
-  .photo-frame img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; }
-  .jersey-overlay {
-    position: relative; z-index: 2; width: 100%; height: 100%;
-    display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
-    padding: 10px; background: linear-gradient(to top, rgba(0,0,0,0.82), transparent 55%);
-  }
-  .jersey-num { font-size: 40px; line-height: 1; color: var(--accent); text-shadow: 0 2px 8px #000; }
-  .timer { font-size: 34px; font-weight: 900; color: var(--accent); }
-  .broadcast-wrap { position: relative; border-radius: 14px; overflow: hidden; border: 2px solid #334155; background: #050a14; }
-  canvas { width: 100%; height: auto; display: block; }
-  .tv-bug {
-    position: absolute; top: 10px; left: 10px; right: 10px; display: flex; justify-content: space-between;
-    pointer-events: none; gap: 8px; flex-wrap: wrap;
-  }
-  .tv-pill {
-    background: rgba(5, 10, 20, 0.86); border: 1px solid rgba(245,158,11,0.6);
-    padding: 6px 12px; border-radius: 8px; font-weight: 800; font-size: 13px;
-  }
-  .tactic-btn { padding: 12px; display: flex; flex-direction: column; align-items: center; gap: 3px; }
-  .tactic-btn small { font-weight: 500; font-size: 11px; opacity: 0.85; }
-  .log-box { background: #070d1a; padding: 10px; border-radius: 8px; max-height: 160px; overflow-y: auto; font-size: 12px; border: 1px solid #243554; }
-  .log-item { padding: 4px 0; border-bottom: 1px solid #152238; }
+  .score-big { font-size: 1.6rem; font-weight: 900; color: var(--accent); }
+  .log-box { max-height: 150px; overflow-y: auto; font-size: 0.86rem; background: #020617; padding: 10px; border-radius: 10px; border: 1px solid #1e293b; }
+  .status-line { font-size: 0.85rem; color: #fde047; margin-top: 6px; min-height: 20px; }
 </style>
 </head>
 <body>
-<div class="container">
-  <div class="header">
-    <div>
-      <h1>🏏 IPL 2027 Broadcast Auction & Cricket</h1>
-      <span style="color:var(--muted);font-size:12px;">Broadcast Camera Canvas • Private Room Codes • Photo Upload • Pace/Spin Tactics</span>
-    </div>
-    <div style="display:flex;gap:8px;align-items:center;">
-      <button onclick="soundEnabled=!soundEnabled;this.textContent=soundEnabled?'🔊 SFX ON':'🔇 SFX OFF'">🔊 SFX ON</button>
-      <span class="badge" id="modeBadge">LOBBY</span>
+<div class="wrap">
+  <div class="top">
+    <h1>IPL 2027 • 3D Cricket Auction & Match</h1>
+    <div class="row">
+      <span class="badge" id="connBadge">Mode: Lobby</span>
+      <span class="badge" id="roomBadge">Room: -</span>
     </div>
   </div>
 
-  <!-- LOBBY -->
-  <section id="lobbyScreen">
-    <div class="grid grid-2">
-      <div class="card">
-        <h2>1. Local Pass & Play Setup</h2>
-        <label>Your Name</label>
-        <input id="playerName" value="Player 1" />
-        <label>Select IPL Team</label>
-        <select id="teamSelect"></select>
-        <label>Match Format</label>
-        <select id="oversSelect">
-          <option value="3">3 Overs</option>
-          <option value="5" selected>5 Overs</option>
-          <option value="10">10 Overs</option>
-          <option value="20">20 Overs</option>
-        </select>
-        <button class="btn-green" style="width:100%;margin-top:6px;" onclick="startLocalMode()">▶ Start Local Multiplayer</button>
+  <!-- LOBBY SCREEN -->
+  <div id="lobbyScreen" class="card">
+    <h2 style="margin-top:0;font-size:1.1rem;">Start or Join Game</h2>
+    <div class="grid2">
+      <div class="card" style="margin:0;background:#0b1324;">
+        <h3 style="margin-top:0;font-size:0.98rem;color:var(--accent);">Online Multiplayer (Friends)</h3>
+        <div class="row" style="margin-bottom:8px;">
+          <input id="playerNameInput" placeholder="Your Team / Name (e.g. Siva CSK)" />
+        </div>
+        <div class="row" style="margin-bottom:10px;">
+          <label style="font-size:0.85rem;color:var(--muted);">Overs:</label>
+          <select id="oversSelect" style="width:auto;">
+            <option value="3">3 Overs</option>
+            <option value="5" selected>5 Overs</option>
+            <option value="10">10 Overs</option>
+            <option value="20">20 Overs</option>
+          </select>
+          <button class="btn-gold" onclick="hostOnlineRoom()">Create Room Code</button>
+        </div>
+        <div class="row">
+          <input id="joinCodeInput" placeholder="Enter Room Code (e.g. IPL482)" style="flex:1;" />
+          <button class="btn-green" onclick="joinOnlineRoom()">Join Room</button>
+        </div>
+        <div class="status-line" id="lobbyStatus"></div>
+        <div id="inviteBox" class="hidden" style="margin-top:8px;">
+          <button class="btn-dark" onclick="copyInviteLink()">Copy Invite Link</button>
+        </div>
       </div>
 
-      <div class="card">
-        <h2>2. Online Private Room (Invite Friends)</h2>
-        <button class="btn-gold" style="width:100%;margin-bottom:10px;" onclick="hostOnlineRoom()">🏠 Create Room Code</button>
-        <div id="hostInfo" class="hidden">
-          <div class="room-code-box" id="roomCodeDisplay">------</div>
-          <div style="display:flex;gap:8px;margin-top:8px;">
-            <button style="flex:1;" onclick="copyInviteLink()">📋 Copy Invite Link</button>
-            <button class="btn-green" style="flex:1;" id="startOnlineBtn" onclick="startOnlineAuction()" disabled>Waiting...</button>
-          </div>
-          <p id="connStatus" style="font-size:12px;color:var(--muted);margin-top:6px;"></p>
+      <div class="card" style="margin:0;background:#0b1324;">
+        <h3 style="margin-top:0;font-size:0.98rem;color:var(--green);">Local Pass & Play (Same Device)</h3>
+        <p style="font-size:0.85rem;color:var(--muted);margin-top:0;">
+          Mobile data NAT block aana idha use pannunga — instant-a Auction + 3D Match start pannalaam.
+        </p>
+        <div class="row" style="margin-bottom:10px;">
+          <input id="p1LocalName" value="Player 1 (CSK)" />
+          <input id="p2LocalName" value="Player 2 (MI)" />
         </div>
-        <hr style="border:0;border-top:1px solid #243554;margin:14px 0;" />
-        <label>Join Friend's Room Code</label>
-        <input id="joinCodeInput" placeholder="Enter Room Code" />
-        <button style="width:100%;" onclick="joinOnlineRoom()">🔗 Join Room</button>
+        <button class="btn-green" onclick="startLocalMode()">Start Local Auction</button>
       </div>
     </div>
-  </section>
+  </div>
 
-  <!-- AUCTION -->
-  <section id="auctionScreen" class="hidden">
-    <div class="grid grid-2">
-      <div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-          <span class="badge" id="lotProgress">LOT 1 / 20</span>
-          <div class="timer" id="auctionTimer">15s</div>
-        </div>
-        <div class="player-stage">
-          <div class="photo-frame" id="photoFrame">
-            <img id="pImg" alt="Player" style="display:none;" />
-            <div class="jersey-overlay">
-              <div class="jersey-num" id="pJersey">#18</div>
-              <div id="pTeamBadge" style="font-size:12px;letter-spacing:2px;">RCB</div>
-            </div>
-          </div>
-          <div style="flex:1;min-width:210px;">
-            <h2 id="pName" style="font-size:25px;">Virat Kohli</h2>
-            <p style="color:var(--muted);margin:3px 0;">Role: <b id="pRole" style="color:#fff;">BAT</b> • <span id="pStyle">RHB</span></p>
-            <p style="color:var(--muted);margin:3px 0;">Base Price: <b id="pBase" style="color:#fff;">₹2.00 Cr</b></p>
-            <div style="font-size:30px;font-weight:900;color:var(--green);margin-top:8px;" id="currentBidDisplay">₹2.00 Cr</div>
-            <p style="font-size:12px;color:var(--accent);" id="highestBidderDisplay">No bids yet</p>
-            <label style="font-size:11px;color:var(--muted);">Custom Player Photo (Optional)</label>
-            <input type="file" accept="image/*" onchange="uploadPlayerPhoto(event)" style="padding:4px;font-size:11px;" />
+  <!-- AUCTION SCREEN -->
+  <div id="auctionScreen" class="hidden">
+    <div class="card">
+      <div class="lot-box">
+        <div>
+          <span class="badge" id="lotCounter">LOT 1 / 100</span>
+          <div class="player-title" id="aucPlayerName">-</div>
+          <div class="row" style="margin-top:4px;">
+            <span class="jersey-pill" id="aucJersey">#0</span>
+            <span class="badge" id="aucTeam">-</span>
+            <span class="badge" id="aucRole">-</span>
+            <span class="badge" id="aucStyle">-</span>
           </div>
         </div>
-        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;">
-          <button class="btn-gold" onclick="placeBid(0.25)">+ ₹25 L</button>
-          <button class="btn-gold" onclick="placeBid(0.5)">+ ₹50 L</button>
-          <button class="btn-gold" onclick="placeBid(1.0)">+ ₹1 Cr</button>
-          <button class="btn-red" onclick="sellCurrentPlayer()">🔨 Sold / Skip</button>
+        <div style="text-align:right;">
+          <div style="font-size:0.8rem;color:var(--muted);">Current Bid</div>
+          <div class="bid-val" id="aucBid">₹2.0 Cr</div>
+          <div style="font-size:0.86rem;color:#fde047;" id="aucBidder">Base Price</div>
         </div>
       </div>
-
-      <div class="card">
-        <h3>Teams & Purse (₹100 Cr)</h3>
-        <div id="teamsPurseList"></div>
-        <h3 style="margin-top:12px;">Auction Log</h3>
-        <div class="log-box" id="auctionLog"></div>
-        <button class="btn-green hidden" id="goToMatchBtn" style="width:100%;margin-top:12px;" onclick="startMatch()">🏏 Enter Broadcast Stadium</button>
+      <div class="row" style="margin-top:14px;">
+        <button class="btn-gold" onclick="placeBid(0)">Bid P1 (+0.5 Cr)</button>
+        <button class="btn-green" id="btnBidP2" onclick="placeBid(1)">Bid P2 (+0.5 Cr)</button>
+        <button class="btn-dark" id="btnSellLot" onclick="sellCurrentLot()">SOLD / Next</button>
+        <button class="btn-red" id="btnSkipLot" onclick="skipCurrentLot()">Skip</button>
+        <button class="btn-dark" id="btnStartMatch" onclick="startMatchPhase()" style="margin-left:auto;">Start 3D Match →</button>
       </div>
-    </div>
-  </section>
-
-  <!-- BROADCAST MATCH -->
-  <section id="matchScreen" class="hidden">
-    <div class="broadcast-wrap">
-      <canvas id="stadiumCanvas" width="1080" height="460"></canvas>
-      <div class="tv-bug">
-        <div class="tv-pill" id="tvScore">CSK 0/0 (0.0/5)</div>
-        <div class="tv-pill" id="tvTarget" style="color:var(--accent);">1ST INNINGS</div>
-        <div class="tv-pill" id="tvMatchup" style="color:var(--green);">PACE vs BAT</div>
-      </div>
+      <div class="status-line" id="aucStatus"></div>
     </div>
 
-    <div class="grid grid-2" style="margin-top:12px;">
+    <div class="grid2">
       <div class="card">
-        <h3>🏏 Batting Action</h3>
-        <div class="grid grid-3">
-          <button class="tactic-btn" onclick="selectBat('Defense')">🛡️ Defense<small>Safe • 0–1</small></button>
-          <button class="tactic-btn btn-gold" onclick="selectBat('Stroke')">🎯 Stroke<small>Balanced • 1–4</small></button>
-          <button class="tactic-btn btn-red" onclick="selectBat('Loft')">🚀 Loft<small>4/6 • High Risk</small></button>
+        <div class="row" style="justify-content:space-between;">
+          <strong id="p1Title">Player 1</strong>
+          <span class="badge" id="p1Purse">₹100.0 Cr</span>
         </div>
-        <p id="batStatus" style="font-size:12px;color:var(--accent);margin-top:8px;">Choose your shot...</p>
+        <div class="squad-list" id="p1Squad"></div>
+      </div>
+      <div class="card">
+        <div class="row" style="justify-content:space-between;">
+          <strong id="p2Title">Player 2</strong>
+          <span class="badge" id="p2Purse">₹100.0 Cr</span>
+        </div>
+        <div class="squad-list" id="p2Squad"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3D MATCH SCREEN -->
+  <div id="matchScreen" class="hidden">
+    <div class="scorebar">
+      <div>
+        <div style="font-size:0.8rem;color:var(--muted);" id="matchInningsLabel">1st Innings</div>
+        <div class="score-big" id="matchScore">0 / 0 (0.0 ov)</div>
+      </div>
+      <div style="text-align:right;">
+        <div style="font-size:0.85rem;color:#fde047;" id="targetLabel">Target: -</div>
+        <div style="font-size:0.85rem;color:#cbd5e1;" id="turnLabel">Waiting...</div>
+      </div>
+    </div>
+
+    <div class="card" style="padding:10px;">
+      <div id="threeStage"></div>
+      <div class="row" style="margin-top:8px;justify-content:space-between;">
+        <div class="row">
+          <button class="btn-dark" onclick="setCamMode('broadcast')">📺 Broadcast</button>
+          <button class="btn-dark" onclick="setCamMode('bowler')">🎯 Bowler End</button>
+          <button class="btn-dark" onclick="setCamMode('drone')">🚁 Drone</button>
+        </div>
+        <span class="badge" id="lastBallBadge">Ready to bowl</span>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <h3 style="margin-top:0;font-size:0.95rem;color:var(--accent);" id="bowlPanelTitle">Bowling Tactic</h3>
+        <div class="row">
+          <button class="btn-dark" onclick="pickBowl('Yorker')">Yorker</button>
+          <button class="btn-dark" onclick="pickBowl('Bouncer')">Bouncer</button>
+          <button class="btn-dark" onclick="pickBowl('In-Swing')">In-Swing</button>
+          <button class="btn-dark" onclick="pickBowl('Out-Swing')">Out-Swing</button>
+          <button class="btn-dark" onclick="pickBowl('Googly')">Googly</button>
+          <button class="btn-dark" onclick="pickBowl('Slow Cutter')">Slow Cutter</button>
+        </div>
+        <div class="status-line" id="bowlStatus"></div>
       </div>
 
       <div class="card">
-        <h3>🎯 Bowling Tactics (<span id="bowlerTypeLabel">PACE</span>)</h3>
-        <div class="grid grid-2" id="bowlingControls"></div>
-        <p id="bowlStatus" style="font-size:12px;color:var(--green);margin-top:8px;">Choose your delivery...</p>
+        <h3 style="margin-top:0;font-size:0.95rem;color:var(--green);" id="batPanelTitle">Batting Shot</h3>
+        <div class="row">
+          <button class="btn-dark" onclick="pickBat('Defense')">Defense</button>
+          <button class="btn-dark" onclick="pickBat('Drive')">Cover Drive</button>
+          <button class="btn-dark" onclick="pickBat('Pull')">Pull Shot</button>
+          <button class="btn-dark" onclick="pickBat('Sweep')">Sweep</button>
+          <button class="btn-gold" onclick="pickBat('Loft')">Loft Six</button>
+          <button class="btn-gold" onclick="pickBat('Helicopter')">Helicopter</button>
+        </div>
+        <div class="status-line" id="batStatus"></div>
       </div>
     </div>
 
     <div class="card">
-      <h3>Broadcast Commentary</h3>
-      <div class="log-box" id="matchLog"></div>
-      <div id="matchResultBox" class="hidden" style="margin-top:12px;padding:12px;background:#0b1324;border:2px solid var(--green);border-radius:10px;text-align:center;">
-        <h2 id="matchWinnerText" style="color:var(--green);"></h2>
-        <button class="btn-gold" onclick="location.reload()">🔄 New Tournament</button>
+      <div class="row" style="justify-content:space-between;margin-bottom:6px;">
+        <strong>Ball-by-Ball Commentary</strong>
+        <button class="btn-dark" onclick="location.reload()">New Game</button>
       </div>
+      <div class="log-box" id="matchLog"></div>
     </div>
-  </section>
+  </div>
 </div>
 
 <script>
-const TEAMS = [
-  { id:'CSK', name:'Chennai Super Kings', color:'#facc15', text:'#000' },
-  { id:'RCB', name:'Royal Challengers Bengaluru', color:'#dc2626', text:'#fff' },
-  { id:'MI',  name:'Mumbai Indians', color:'#1d4ed8', text:'#fff' },
-  { id:'KKR', name:'Kolkata Knight Riders', color:'#581c87', text:'#fde047' },
-  { id:'SRH', name:'Sunrisers Hyderabad', color:'#f97316', text:'#000' },
-  { id:'GT',  name:'Gujarat Titans', color:'#1e293b', text:'#facc15' },
-  { id:'DC',  name:'Delhi Capitals', color:'#2563eb', text:'#ef4444' },
-  { id:'RR',  name:'Rajasthan Royals', color:'#ec4899', text:'#fff' },
-  { id:'PBKS',name:'Punjab Kings', color:'#b91c1c', text:'#fde047' },
-  { id:'LSG', name:'Lucknow Super Giants', color:'#0ea5e9', text:'#fff' }
-];
-
 const PLAYERS = [
-  // === CSK (Chennai Super Kings) ===
+  // === CSK ===
   { name:'MS Dhoni (Legend)', jersey:7, team:'CSK', role:'WK', style:'RHB • Finisher', base:2, bowlType:null, photo:'' },
   { name:'Ruturaj Gaikwad', jersey:31, team:'CSK', role:'BAT', style:'RHB • Opener', base:2, bowlType:null, photo:'' },
   { name:'Sanju Samson', jersey:11, team:'CSK', role:'WK', style:'RHB • Captain', base:2, bowlType:null, photo:'' },
@@ -229,8 +234,7 @@ const PLAYERS = [
   { name:'Devon Conway', jersey:88, team:'CSK', role:'BAT', style:'LHB • Anchor', base:1.5, bowlType:null, photo:'' },
   { name:'Rahul Tripathi', jersey:52, team:'CSK', role:'BAT', style:'RHB • Top Order', base:1, bowlType:null, photo:'' },
   { name:'Anshul Kamboj', jersey:27, team:'CSK', role:'BOWL', style:'Right-Arm Medium', base:1, bowlType:'PACE', photo:'' },
-
-  // === RCB (Royal Challengers Bengaluru) ===
+  // === RCB ===
   { name:'Virat Kohli', jersey:18, team:'RCB', role:'BAT', style:'RHB • Anchor', base:2, bowlType:null, photo:'' },
   { name:'Rajat Patidar', jersey:97, team:'RCB', role:'BAT', style:'RHB • Middle Order', base:1.5, bowlType:null, photo:'' },
   { name:'Josh Hazlewood', jersey:38, team:'RCB', role:'BOWL', style:'Right-Arm Fast', base:2, bowlType:'PACE', photo:'' },
@@ -241,8 +245,7 @@ const PLAYERS = [
   { name:'Jitesh Sharma', jersey:72, team:'RCB', role:'WK', style:'RHB • Finisher', base:1, bowlType:null, photo:'' },
   { name:'Yash Dayal', jersey:10, team:'RCB', role:'BOWL', style:'Left-Arm Fast', base:1, bowlType:'PACE', photo:'' },
   { name:'Tim David', jersey:42, team:'RCB', role:'BAT', style:'RHB • Power', base:1, bowlType:null, photo:'' },
-
-  // === MI (Mumbai Indians) ===
+  // === MI ===
   { name:'Rohit Sharma', jersey:45, team:'MI', role:'BAT', style:'RHB • Hitman', base:2, bowlType:null, photo:'' },
   { name:'Jasprit Bumrah', jersey:93, team:'MI', role:'BOWL', style:'Right-Arm Fast', base:2, bowlType:'PACE', photo:'' },
   { name:'Suryakumar Yadav', jersey:63, team:'MI', role:'BAT', style:'RHB • 360 Batter', base:2, bowlType:null, photo:'' },
@@ -253,8 +256,7 @@ const PLAYERS = [
   { name:'Trent Boult', jersey:18, team:'MI', role:'BOWL', style:'Left-Arm Swing', base:1.5, bowlType:'PACE', photo:'' },
   { name:'Deepak Chahar', jersey:90, team:'MI', role:'BOWL', style:'Swing Medium', base:1.5, bowlType:'PACE', photo:'' },
   { name:'Ryan Rickelton', jersey:44, team:'MI', role:'WK', style:'LHB • Opener', base:1, bowlType:null, photo:'' },
-
-  // === KKR (Kolkata Knight Riders) ===
+  // === KKR ===
   { name:'Sunil Narine', jersey:74, team:'KKR', role:'AR', style:'Mystery Spin', base:2, bowlType:'SPIN', photo:'' },
   { name:'Varun Chakaravarthy', jersey:29, team:'KKR', role:'BOWL', style:'Mystery Spin', base:2, bowlType:'SPIN', photo:'' },
   { name:'Ben Stokes', jersey:55, team:'KKR', role:'AR', style:'LHB • Fast', base:2, bowlType:'PACE', photo:'' },
@@ -265,8 +267,7 @@ const PLAYERS = [
   { name:'Anrich Nortje', jersey:20, team:'KKR', role:'BOWL', style:'Express Pace', base:1.5, bowlType:'PACE', photo:'' },
   { name:'Harshit Rana', jersey:22, team:'KKR', role:'BOWL', style:'Right-Arm Fast', base:1, bowlType:'PACE', photo:'' },
   { name:'Angkrish Raghuvanshi', jersey:23, team:'KKR', role:'BAT', style:'RHB • Top Order', base:1, bowlType:null, photo:'' },
-
-  // === SRH (Sunrisers Hyderabad) ===
+  // === SRH ===
   { name:'Abhishek Sharma', jersey:4, team:'SRH', role:'AR', style:'LHB • Power Hitter', base:2, bowlType:'SPIN', photo:'' },
   { name:'Pat Cummins', jersey:30, team:'SRH', role:'BOWL', style:'Right-Arm Fast', base:2, bowlType:'PACE', photo:'' },
   { name:'Travis Head', jersey:62, team:'SRH', role:'BAT', style:'LHB • Attacking', base:2, bowlType:null, photo:'' },
@@ -277,8 +278,7 @@ const PLAYERS = [
   { name:'Adam Zampa', jersey:63, team:'SRH', role:'BOWL', style:'Leg Spin', base:1.5, bowlType:'SPIN', photo:'' },
   { name:'Ishan Kishan', jersey:23, team:'SRH', role:'WK', style:'LHB • Opener', base:1.5, bowlType:null, photo:'' },
   { name:'Rahul Chahar', jersey:28, team:'SRH', role:'BOWL', style:'Leg Spin', base:1, bowlType:'SPIN', photo:'' },
-
-  // === GT (Gujarat Titans) ===
+  // === GT ===
   { name:'Shubman Gill', jersey:77, team:'GT', role:'BAT', style:'RHB • Opener', base:2, bowlType:null, photo:'' },
   { name:'Rashid Khan', jersey:19, team:'GT', role:'BOWL', style:'Leg Spin', base:2, bowlType:'SPIN', photo:'' },
   { name:'Sai Sudharsan', jersey:23, team:'GT', role:'BAT', style:'LHB • Anchor', base:1.5, bowlType:null, photo:'' },
@@ -289,8 +289,7 @@ const PLAYERS = [
   { name:'Shahrukh Khan', jersey:35, team:'GT', role:'AR', style:'RHB • Finisher', base:1, bowlType:'SPIN', photo:'' },
   { name:'Prasidh Krishna', jersey:24, team:'GT', role:'BOWL', style:'Bounce Pace', base:1, bowlType:'PACE', photo:'' },
   { name:'Glenn Phillips', jersey:33, team:'GT', role:'AR', style:'RHB • Part-Time Spin', base:1.5, bowlType:'SPIN', photo:'' },
-
-  // === DC (Delhi Capitals) ===
+  // === DC ===
   { name:'KL Rahul', jersey:1, team:'DC', role:'WK', style:'RHB • Classic', base:2, bowlType:null, photo:'' },
   { name:'Rishabh Pant', jersey:17, team:'DC', role:'WK', style:'LHB • Striker', base:2, bowlType:null, photo:'' },
   { name:'Axar Patel', jersey:20, team:'DC', role:'AR', style:'Left-Arm Spin', base:2, bowlType:'SPIN', photo:'' },
@@ -301,8 +300,7 @@ const PLAYERS = [
   { name:'T Natarajan', jersey:44, team:'DC', role:'BOWL', style:'Yorker Pace', base:1.5, bowlType:'PACE', photo:'' },
   { name:'Mukesh Kumar', jersey:49, team:'DC', role:'BOWL', style:'Seam Medium', base:1, bowlType:'PACE', photo:'' },
   { name:'Ashutosh Sharma', jersey:36, team:'DC', role:'BAT', style:'RHB • Finisher', base:1, bowlType:null, photo:'' },
-
-  // === RR (Rajasthan Royals) ===
+  // === RR ===
   { name:'Ravindra Jadeja', jersey:8, team:'RR', role:'AR', style:'LHB • Left-Arm Spin', base:2, bowlType:'SPIN', photo:'' },
   { name:'Yashasvi Jaiswal', jersey:64, team:'RR', role:'BAT', style:'LHB • Aggressive', base:2, bowlType:null, photo:'' },
   { name:'Dhruv Jurel', jersey:21, team:'RR', role:'WK', style:'RHB • Middle Order', base:1.5, bowlType:null, photo:'' },
@@ -313,8 +311,7 @@ const PLAYERS = [
   { name:'Wanindu Hasaranga', jersey:49, team:'RR', role:'AR', style:'Leg Spin', base:1.5, bowlType:'SPIN', photo:'' },
   { name:'Tushar Deshpande', jersey:51, team:'RR', role:'BOWL', style:'Right-Arm Pace', base:1, bowlType:'PACE', photo:'' },
   { name:'Nitish Rana', jersey:27, team:'RR', role:'BAT', style:'LHB • Top Order', base:1, bowlType:null, photo:'' },
-
-  // === PBKS (Punjab Kings) ===
+  // === PBKS ===
   { name:'Hardik Pandya', jersey:33, team:'PBKS', role:'AR', style:'RHB • Fast Medium', base:2, bowlType:'PACE', photo:'' },
   { name:'Shreyas Iyer', jersey:41, team:'PBKS', role:'BAT', style:'RHB • Captain', base:2, bowlType:null, photo:'' },
   { name:'Yuzvendra Chahal', jersey:3, team:'PBKS', role:'BOWL', style:'Leg Spin', base:2, bowlType:'SPIN', photo:'' },
@@ -325,8 +322,7 @@ const PLAYERS = [
   { name:'Prabhsimran Singh', jersey:40, team:'PBKS', role:'WK', style:'RHB • Opener', base:1, bowlType:null, photo:'' },
   { name:'Shashank Singh', jersey:8, team:'PBKS', role:'BAT', style:'RHB • Finisher', base:1, bowlType:null, photo:'' },
   { name:'Harpreet Brar', jersey:95, team:'PBKS', role:'BOWL', style:'Left-Arm Spin', base:1, bowlType:'SPIN', photo:'' },
-
-  // === LSG (Lucknow Super Giants) ===
+  // === LSG ===
   { name:'Nicholas Pooran', jersey:29, team:'LSG', role:'WK', style:'LHB • Power Hitter', base:2, bowlType:null, photo:'' },
   { name:'Mayank Yadav', jersey:34, team:'LSG', role:'BOWL', style:'155+ Pace', base:1.5, bowlType:'PACE', photo:'' },
   { name:'Ravi Bishnoi', jersey:56, team:'LSG', role:'BOWL', style:'Googly Spin', base:1.5, bowlType:'SPIN', photo:'' },
@@ -339,312 +335,493 @@ const PLAYERS = [
   { name:'Akash Deep', jersey:14, team:'LSG', role:'BOWL', style:'Seam Pace', base:1, bowlType:'PACE', photo:'' }
 ];
 
-const PACE_TACTICS = [
-  { name:'In-Swing', desc:'Stumps target' },
-  { name:'Out-Swing', desc:'Edge trap' },
-  { name:'Yorker', desc:'Blocks loft' },
-  { name:'Bouncer', desc:'Beats defense' }
-];
-const SPIN_TACTICS = [
-  { name:'Leg Spin', desc:'Turns away' },
-  { name:'Off Spin', desc:'Turns in' },
-  { name:'Googly', desc:'Deceptive' },
-  { name:'Flighted', desc:'Tempts loft' }
-];
-
-// Simple Web Audio SFX
-let soundEnabled = true, audioCtx = null;
-function playTone(freq, dur=0.14, type='sine') {
-  if (!soundEnabled) return;
-  audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
-  const o = audioCtx.createOscillator(), g = audioCtx.createGain();
-  o.type = type; o.frequency.value = freq;
-  g.gain.setValueAtTime(0.12, audioCtx.currentTime);
-  g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
-  o.connect(g); g.connect(audioCtx.destination);
-  o.start(); o.stop(audioCtx.currentTime + dur);
-}
-
-// State
-let mode='local', isHost=true, peer=null, conn=null, myIdx=0;
-let playersState=[
-  { name:'Player 1', team:'CSK', purse:100, squad:[] },
-  { name:'Player 2', team:'RCB', purse:100, squad:[] }
-];
-let lotIdx=0, currentBid=2, highestBidder=-1, timerVal=15, timerHandle=null, totalOvers=5;
-let innings=1, battingIdx=0, bowlingIdx=1, runs=0, wickets=0, balls=0, target=null;
-let chosenBat=null, chosenBowl=null, currentBowlerType='PACE';
-let animState={ phase:'IDLE', t:0, eventText:'', eventColor:'#f59e0b', ballX:540, ballY:250, celebrate:false };
-
-const teamSelect = document.getElementById('teamSelect');
-TEAMS.forEach(t => { const o=document.createElement('option'); o.value=t.id; o.textContent=`${t.id} - ${t.name}`; teamSelect.appendChild(o); });
-const urlRoom = new URLSearchParams(location.search).get('room');
-if (urlRoom) document.getElementById('joinCodeInput').value = urlRoom;
-
-function showScreen(id, badge) {
-  ['lobbyScreen','auctionScreen','matchScreen'].forEach(s => document.getElementById(s).classList.add('hidden'));
-  document.getElementById(id).classList.remove('hidden');
-  document.getElementById('modeBadge').textContent = badge;
-}
-
-// PeerJS Room
-  const PEER_CONFIG = {
+const PEER_CONFIG = {
   config: {
     iceServers: [
       { urls: 'stun:stun.l.google.com:19302' },
-      { urls: 'stun:stun1.l.google.com:19302' }
+      { urls: 'stun:stun1.l.google.com:19302' },
+      { urls: 'stun:global.stun.twilio.com:3478' }
     ]
   }
 };
-function genCode(){ return Array.from({length:6},()=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.floor(Math.random()*32)]).join(''); }
+
+let isOnline = false, isHost = true, roomCode = '', peer = null, conn = null;
+let state = {
+  phase: 'LOBBY',
+  overs: 5,
+  lotIdx: 0,
+  currentBid: 2,
+  currentBidder: -1,
+  players: [
+    { name: 'Player 1', purse: 100, squad: [] },
+    { name: 'Player 2', purse: 100, squad: [] }
+  ],
+  match: {
+    innings: 1,
+    battingIdx: 0,
+    runs: 0,
+    wkts: 0,
+    balls: 0,
+    target: null,
+    chosenBowl: null,
+    chosenBat: null,
+    lastText: 'Ready to bowl',
+    logs: []
+  }
+};
+
+function genCode() {
+  return 'IPL' + Math.floor(100 + Math.random() * 900);
+}
+
+function setStatus(id, txt) {
+  const el = document.getElementById(id);
+  if (el) el.textContent = txt;
+}
+
+function syncSend() {
+  if (isOnline && conn && conn.open) {
+    conn.send({ type: 'SYNC', state });
+  }
+}
+
 function hostOnlineRoom() {
-  mode='online'; isHost=true; myIdx=0;
-  totalOvers = parseInt(document.getElementById('oversSelect').value);
-  playersState[0].name = document.getElementById('playerName').value || 'Host';
-  playersState[0].team = document.getElementById('teamSelect').value;
-  const code = genCode();
-  document.getElementById('hostInfo').classList.remove('hidden');
-  document.getElementById('roomCodeDisplay').textContent = code;
-  peer = new Peer('IPL2027-' + code, PEER_CONFIG);
-  peer.on('open', ()=> document.getElementById('connStatus').textContent = 'Room ready! Share invite link.');
-  peer.on('error', (err) => {
-  document.getElementById('connStatus').textContent = 'Peer error: ' + err.type;
-  alert('Host error: ' + err.type);
-});
-  peer.on('connection', c => {
-    conn = c; conn.on('data', handleNet);
-    conn.on('open', ()=>{
-      document.getElementById('connStatus').textContent = 'Friend connected!';
-      document.getElementById('startOnlineBtn').disabled = false;
-      document.getElementById('startOnlineBtn').textContent = '▶ Start Auction';
-      conn.send({ type:'SYNC_HOST', p0:playersState[0], overs:totalOvers });
+  isOnline = true;
+  isHost = true;
+  roomCode = genCode();
+  state.overs = parseInt(document.getElementById('oversSelect').value, 10);
+  state.players[0].name = document.getElementById('playerNameInput').value.trim() || 'Host Team';
+  document.getElementById('roomBadge').textContent = 'Room: ' + roomCode;
+  document.getElementById('connBadge').textContent = 'Hosting...';
+  setStatus('lobbyStatus', 'Creating room ' + roomCode + '...');
+
+  peer = new Peer(roomCode, PEER_CONFIG);
+  peer.on('open', () => {
+    setStatus('lobbyStatus', 'Room ready! Share code: ' + roomCode + ' (Waiting for friend...)');
+    document.getElementById('inviteBox').classList.remove('hidden');
+  });
+  peer.on('connection', (c) => {
+    conn = c;
+    conn.on('open', () => {
+      document.getElementById('connBadge').textContent = 'Online Connected';
+      state.phase = 'AUCTION';
+      renderAll();
+      syncSend();
     });
+    conn.on('data', (msg) => handleNetMessage(msg));
+    conn.on('error', (err) => alert('Conn error: ' + err.type));
+  });
+  peer.on('error', (err) => {
+    alert('Host error: ' + err.type);
+    setStatus('lobbyStatus', 'Host error: ' + err.type);
   });
 }
-function copyInviteLink() {
-  const code = document.getElementById('roomCodeDisplay').textContent;
-  const url = `${location.href.split('?')[0]}?room=${code}`;
-  navigator.clipboard.writeText(url);
-  alert('Invite link copied:\n' + url);
-}
+
 function joinOnlineRoom() {
   const code = document.getElementById('joinCodeInput').value.trim().toUpperCase();
-  if (!code) return alert('Enter room code');
-  mode='online'; isHost=false; myIdx=1;
-  playersState[1].name = document.getElementById('playerName').value || 'Guest';
-  playersState[1].team = document.getElementById('teamSelect').value;
-  peer = new Peer(PEER_CONFIG);
-  peer.on('error', (err) => alert('Join error: ' + err.type));
-  peer.on('open', ()=> {
-    conn = peer.connect('IPL2027-' + code, { reliable: true });
+  if (!code) { setStatus('lobbyStatus', 'Enter room code first.'); return; }
+  isOnline = true;
+  isHost = false;
+  roomCode = code;
+  const myName = document.getElementById('playerNameInput').value.trim() || 'Friend Team';
+  document.getElementById('roomBadge').textContent = 'Room: ' + roomCode;
+  document.getElementById('connBadge').textContent = 'Joining...';
+  setStatus('lobbyStatus', 'Connecting to ' + code + '...');
+
+  peer = new Peer(undefined, PEER_CONFIG);
+  peer.on('open', () => {
+    conn = peer.connect(code, { reliable: true });
+    conn.on('open', () => {
+      document.getElementById('connBadge').textContent = 'Online Connected';
+      conn.send({ type: 'HELLO', name: myName });
+    });
+    conn.on('data', (msg) => handleNetMessage(msg));
     conn.on('error', (err) => alert('Conn error: ' + err.type));
-    conn.on('open', ()=> conn.send({ type:'JOIN_INFO', p1:playersState[1] }));
-    conn.on('data', handleNet);
+  });
+  peer.on('error', (err) => {
+    alert('Join error: ' + err.type);
+    setStatus('lobbyStatus', 'Join error: ' + err.type);
   });
 }
-function sendNet(d){ if (mode==='online' && conn) conn.send(d); }
-function handleNet(msg) {
-  if (msg.type==='JOIN_INFO' && isHost) playersState[1]=msg.p1;
-  else if (msg.type==='SYNC_HOST' && !isHost){ playersState[0]=msg.p0; totalOvers=msg.overs; }
-  else if (msg.type==='START_AUCTION'){ showScreen('auctionScreen','ONLINE AUCTION'); renderLot(); }
-  else if (msg.type==='BID'){ currentBid=msg.bid; highestBidder=msg.bidder; timerVal=15; updateAuctionUI(); }
-  else if (msg.type==='SELL'){ finalizeSale(msg.bidder, msg.price); }
-  else if (msg.type==='START_MATCH'){ initMatchUI(); }
-  else if (msg.type==='BAT_PICK'){ chosenBat=msg.action; checkResolveBall(); }
-  else if (msg.type==='BOWL_PICK'){ chosenBowl=msg.tactic; checkResolveBall(); }
+
+function handleNetMessage(msg) {
+  if (msg.type === 'HELLO' && isHost) {
+    state.players[1].name = msg.name;
+    state.phase = 'AUCTION';
+    renderAll();
+    syncSend();
+  } else if (msg.type === 'SYNC') {
+    state = msg.state;
+    renderAll();
+  } else if (msg.type === 'BID' && isHost) {
+    placeBid(msg.pIdx, true);
+  } else if (msg.type === 'BOWL' && isHost) {
+    pickBowl(msg.tactic, true);
+  } else if (msg.type === 'BAT' && isHost) {
+    pickBat(msg.shot, true);
+  }
+}
+
+function copyInviteLink() {
+  const url = `${location.origin}${location.pathname}?room=${roomCode}`;
+  navigator.clipboard?.writeText(url);
+  setStatus('lobbyStatus', 'Invite link copied: ' + url);
 }
 
 function startLocalMode() {
-  mode='local'; isHost=true;
-  totalOvers = parseInt(document.getElementById('oversSelect').value);
-  playersState[0].name = document.getElementById('playerName').value || 'Player 1';
-  playersState[0].team = document.getElementById('teamSelect').value;
-  playersState[1].team = playersState[0].team==='RCB' ? 'CSK' : 'RCB';
-  showScreen('auctionScreen','LOCAL AUCTION'); renderLot();
-}
-function startOnlineAuction(){ sendNet({type:'START_AUCTION'}); showScreen('auctionScreen','ONLINE AUCTION'); renderLot(); }
-
-function uploadPlayerPhoto(e) {
-  const file = e.target.files[0]; if (!file) return;
-  const reader = new FileReader();
-  reader.onload = () => { PLAYERS[lotIdx].photo = reader.result; renderLot(); };
-  reader.readAsDataURL(file);
+  isOnline = false;
+  isHost = true;
+  state.overs = parseInt(document.getElementById('oversSelect').value, 10);
+  state.players[0].name = document.getElementById('p1LocalName').value.trim() || 'Player 1';
+  state.players[1].name = document.getElementById('p2LocalName').value.trim() || 'Player 2';
+  state.phase = 'AUCTION';
+  document.getElementById('connBadge').textContent = 'Local Pass & Play';
+  renderAll();
 }
 
-// Auction
-function renderLot() {
-  if (lotIdx >= PLAYERS.length) {
-    clearInterval(timerHandle);
-    document.getElementById('goToMatchBtn').classList.remove('hidden');
+function renderAll() {
+  document.getElementById('lobbyScreen').classList.toggle('hidden', state.phase !== 'LOBBY');
+  document.getElementById('auctionScreen').classList.toggle('hidden', state.phase !== 'AUCTION');
+  document.getElementById('matchScreen').classList.toggle('hidden', state.phase !== 'MATCH');
+  if (state.phase === 'AUCTION') renderAuction();
+  if (state.phase === 'MATCH') {
+    init3DStadium();
+    renderMatch();
+  }
+}
+
+function renderAuction() {
+  const lot = PLAYERS[state.lotIdx];
+  if (!lot) { startMatchPhase(); return; }
+  document.getElementById('lotCounter').textContent = `LOT ${state.lotIdx + 1} / ${PLAYERS.length}`;
+  document.getElementById('aucPlayerName').textContent = lot.name;
+  document.getElementById('aucJersey').textContent = `#${lot.jersey}`;
+  document.getElementById('aucTeam').textContent = lot.team;
+  document.getElementById('aucRole').textContent = lot.role;
+  document.getElementById('aucStyle').textContent = lot.style;
+  document.getElementById('aucBid').textContent = `₹${state.currentBid.toFixed(1)} Cr`;
+  document.getElementById('aucBidder').textContent = state.currentBidder === -1 ? 'Base Price' : `Highest: ${state.players[state.currentBidder].name}`;
+
+  for (let i = 0; i < 2; i++) {
+    const p = state.players[i];
+    document.getElementById(`p${i+1}Title`).textContent = `${p.name} (${p.squad.length})`;
+    document.getElementById(`p${i+1}Purse`).textContent = `₹${p.purse.toFixed(1)} Cr`;
+    document.getElementById(`p${i+1}Squad`).innerHTML = p.squad.map(s =>
+      `<div class="squad-item"><span>#${s.jersey} ${s.name}</span><span>₹${s.price.toFixed(1)}Cr</span></div>`
+    ).join('');
+  }
+  document.getElementById('btnSellLot').disabled = isOnline && !isHost;
+  document.getElementById('btnSkipLot').disabled = isOnline && !isHost;
+  document.getElementById('btnStartMatch').disabled = isOnline && !isHost;
+}
+
+function placeBid(pIdx, fromNet = false) {
+  if (isOnline && !isHost && !fromNet) {
+    conn?.send({ type: 'BID', pIdx: 1 });
     return;
   }
-  const p = PLAYERS[lotIdx], t = TEAMS.find(x=>x.id===p.team)||TEAMS[0];
-  currentBid=p.base; highestBidder=-1; timerVal=15;
-  document.getElementById('lotProgress').textContent = `LOT ${lotIdx+1} / ${PLAYERS.length}`;
-  document.getElementById('pName').textContent = p.name;
-  document.getElementById('pJersey').textContent = `#${p.jersey}`;
-  document.getElementById('pTeamBadge').textContent = p.team;
-  document.getElementById('pRole').textContent = p.role;
-  document.getElementById('pStyle').textContent = p.style;
-  document.getElementById('pBase').textContent = `₹${p.base.toFixed(2)} Cr`;
-  const frame = document.getElementById('photoFrame');
-  frame.style.background = t.color; frame.style.color = t.text;
-  const img = document.getElementById('pImg');
-  if (p.photo) { img.src = p.photo; img.style.display = 'block'; } else img.style.display = 'none';
-  updateAuctionUI();
-  clearInterval(timerHandle);
-  timerHandle = setInterval(()=>{ timerVal--; document.getElementById('auctionTimer').textContent=`${timerVal}s`; if (timerVal<=0) sellCurrentPlayer(); }, 1000);
+  const nextBid = state.currentBidder === -1 ? state.currentBid : +(state.currentBid + 0.5).toFixed(1);
+  if (state.players[pIdx].purse < nextBid) {
+    setStatus('aucStatus', `${state.players[pIdx].name} does not have enough purse!`);
+    return;
+  }
+  state.currentBid = nextBid;
+  state.currentBidder = pIdx;
+  setStatus('aucStatus', `${state.players[pIdx].name} bid ₹${nextBid.toFixed(1)} Cr`);
+  renderAuction();
+  syncSend();
 }
-function placeBid(inc) {
-  const bidder = mode==='online' ? myIdx : (highestBidder===0?1:0);
-  const next = +(currentBid+inc).toFixed(2);
-  if (playersState[bidder].purse < next) return alert('Purse limit exceeded!');
-  currentBid=next; highestBidder=bidder; timerVal=15;
-  playTone(720, 0.08, 'triangle');
-  sendNet({type:'BID', bid:currentBid, bidder});
-  updateAuctionUI();
-}
-function sellCurrentPlayer() {
-  if (mode==='online' && !isHost) return;
-  playTone(320, 0.25, 'sawtooth');
-  sendNet({type:'SELL', bidder:highestBidder, price:currentBid});
-  finalizeSale(highestBidder, currentBid);
-}
-function finalizeSale(bidder, price) {
-  const p = PLAYERS[lotIdx];
-  if (bidder>=0) {
-    playersState[bidder].purse = +(playersState[bidder].purse - price).toFixed(2);
-    playersState[bidder].squad.push(p);
-    logAuction(`🔨 SOLD ${p.name} (#${p.jersey}) → ${playersState[bidder].team} for ₹${price.toFixed(2)} Cr`);
-  } else logAuction(`❌ UNSOLD ${p.name} (#${p.jersey})`);
-  lotIdx++; updateAuctionUI(); renderLot();
-}
-function updateAuctionUI() {
-  document.getElementById('currentBidDisplay').textContent = `₹${currentBid.toFixed(2)} Cr`;
-  document.getElementById('highestBidderDisplay').textContent = highestBidder>=0 ? `Highest Bid: ${playersState[highestBidder].name} (${playersState[highestBidder].team})` : 'No bids yet';
-  document.getElementById('auctionTimer').textContent = `${timerVal}s`;
-  document.getElementById('teamsPurseList').innerHTML = playersState.map(ps=>`
-    <div style="display:flex;justify-content:space-between;padding:7px 10px;background:#0b1324;border-radius:8px;margin-bottom:6px;font-size:12px;">
-      <span><b>${ps.name}</b> (${ps.team}) • ${ps.squad.length} players</span>
-      <span style="color:var(--green);font-weight:800;">₹${ps.purse.toFixed(2)} Cr</span>
-    </div>`).join('');
-}
-function logAuction(m){ const b=document.getElementById('auctionLog'); b.innerHTML=`<div class="log-item">${m}</div>`+b.innerHTML; }
 
-// Match & Broadcast Canvas
-function startMatch(){ sendNet({type:'START_MATCH'}); initMatchUI(); }
-function initMatchUI() {
-  showScreen('matchScreen', `${totalOvers}-OVER BROADCAST`);
-  innings=1; battingIdx=0; bowlingIdx=1; runs=0; wickets=0; balls=0; target=null;
-  renderBowlingButtons(); updateMatchUI(); requestAnimationFrame(drawBroadcast);
+function sellCurrentLot() {
+  if (state.currentBidder !== -1) {
+    const p = state.players[state.currentBidder];
+    const lot = PLAYERS[state.lotIdx];
+    p.purse = +(p.purse - state.currentBid).toFixed(1);
+    p.squad.push({ ...lot, price: state.currentBid });
+    setStatus('aucStatus', `SOLD! ${lot.name} to ${p.name} for ₹${state.currentBid.toFixed(1)} Cr`);
+  } else {
+    setStatus('aucStatus', `UNSOLD: ${PLAYERS[state.lotIdx].name}`);
+  }
+  nextLot();
 }
-function renderBowlingButtons() {
-  const overNum = Math.floor(balls/6);
-  currentBowlerType = overNum%2===0 ? 'PACE' : 'SPIN';
-  document.getElementById('bowlerTypeLabel').textContent = currentBowlerType;
-  const list = currentBowlerType==='PACE' ? PACE_TACTICS : SPIN_TACTICS;
-  document.getElementById('bowlingControls').innerHTML = list.map(t=>`
-    <button class="tactic-btn" onclick="selectBowl('${t.name}')">${t.name}<small>${t.desc}</small></button>`).join('');
+
+function skipCurrentLot() {
+  nextLot();
 }
-function selectBat(action){ chosenBat=action; document.getElementById('batStatus').textContent=`Shot: ${action}`; sendNet({type:'BAT_PICK',action}); checkResolveBall(); }
-function selectBowl(tactic){ chosenBowl=tactic; document.getElementById('bowlStatus').textContent=`Delivery: ${tactic}`; sendNet({type:'BOWL_PICK',tactic}); checkResolveBall(); }
+
+function nextLot() {
+  state.lotIdx++;
+  if (state.lotIdx >= PLAYERS.length) {
+    startMatchPhase();
+    return;
+  }
+  state.currentBid = PLAYERS[state.lotIdx].base;
+  state.currentBidder = -1;
+  renderAuction();
+  syncSend();
+}
+
+function startMatchPhase() {
+  state.phase = 'MATCH';
+  state.match = {
+    innings: 1, battingIdx: 0, runs: 0, wkts: 0, balls: 0,
+    target: null, chosenBowl: null, chosenBat: null,
+    lastText: 'Match Started! Pick Bowl & Bat tactics.',
+    logs: ['🏏 3D Match Started!']
+  };
+  renderAll();
+  syncSend();
+}
+
+function pickBowl(tactic, fromNet = false) {
+  if (isOnline && !isHost && !fromNet) {
+    conn?.send({ type: 'BOWL', tactic });
+    return;
+  }
+  state.match.chosenBowl = tactic;
+  setStatus('bowlStatus', `Selected: ${tactic}`);
+  checkResolveBall();
+  renderMatch();
+  syncSend();
+}
+
+function pickBat(shot, fromNet = false) {
+  if (isOnline && !isHost && !fromNet) {
+    conn?.send({ type: 'BAT', shot });
+    return;
+  }
+  state.match.chosenBat = shot;
+  setStatus('batStatus', `Selected: ${shot}`);
+  checkResolveBall();
+  renderMatch();
+  syncSend();
+}
 
 function checkResolveBall() {
-  if (!chosenBat || !chosenBowl) return;
+  const m = state.match;
+  if (!m.chosenBowl || !m.chosenBat) return;
+
   const r = Math.random();
-  let runOut=0, isWkt=false, label='';
-  if (chosenBat==='Defense') {
-    if ((chosenBowl==='Bouncer'||chosenBowl==='Googly') && r<0.16) isWkt=true; else runOut = r<0.45?0:1;
-  } else if (chosenBat==='Stroke') {
-    if ((chosenBowl==='Out-Swing'||chosenBowl==='Leg Spin') && r<0.19) isWkt=true; else runOut = r<0.35?1:(r<0.7?2:4);
+  let outcome = 0, isWkt = false, label = '';
+  if (m.chosenBat === 'Defense') {
+    if (r < 0.08) { isWkt = true; label = 'OUT! Clean bowled!'; }
+    else { outcome = r < 0.55 ? 0 : 1; label = outcome === 0 ? 'Dot ball.' : 'Quick single.'; }
+  } else if (m.chosenBat === 'Loft' || m.chosenBat === 'Helicopter') {
+    if (r < 0.24) { isWkt = true; label = 'OUT! Caught at the boundary!'; }
+    else if (r < 0.55) { outcome = 6; label = 'SIX! Massive hit into the stands!'; }
+    else if (r < 0.80) { outcome = 4; label = 'FOUR! Cracked past the rope!'; }
+    else { outcome = 2; label = '2 runs taken.'; }
   } else {
-    if ((chosenBowl==='Yorker'||chosenBowl==='Flighted') && r<0.36) isWkt=true; else runOut = r<0.25?0:(r<0.55?4:6);
+    if (r < 0.14) { isWkt = true; label = 'OUT! Edge & taken!'; }
+    else if (r < 0.34) { outcome = 4; label = 'FOUR! Great timing!'; }
+    else if (r < 0.45) { outcome = 6; label = 'SIX! Timed to perfection!'; }
+    else if (r < 0.72) { outcome = 2; label = '2 runs.'; }
+    else { outcome = 1; label = '1 run.'; }
   }
-  balls++;
-  if (isWkt) {
-    wickets++; label='WICKET!'; animState={phase:'HIT',t:1,eventText:'HOWZAT! WICKET!',eventColor:'#ef4444',ballX:540,ballY:270,celebrate:true};
-    playTone(150,0.35,'sawtooth');
-  } else {
-    runs+=runOut; label=`${runOut} RUN${runOut!==1?'S':''}`;
-    animState={phase:'HIT',t:1,eventText:runOut===6?'MASSIVE SIX!':runOut===4?'BOUNDARY FOUR!':`${runOut} RUNS`,eventColor:runOut>=4?'#10b981':'#f59e0b',ballX:runOut>=4?960:720,ballY:runOut===6?90:240,celebrate:false};
-    playTone(runOut>=4?880:460,0.18,'triangle');
+
+  m.balls++;
+  if (isWkt) m.wkts++;
+  else m.runs += outcome;
+
+  const ovStr = `${Math.floor(m.balls / 6)}.${m.balls % 6}`;
+  m.lastText = `${ovStr} | ${m.chosenBowl} vs ${m.chosenBat} → ${label}`;
+  m.logs.unshift(m.lastText);
+
+  trigger3DBallAnim({ tactic: m.chosenBowl, shot: m.chosenBat, outcome, isWkt });
+
+  m.chosenBowl = null;
+  m.chosenBat = null;
+  setStatus('bowlStatus', '');
+  setStatus('batStatus', '');
+
+  const maxBalls = state.overs * 6;
+  if (m.innings === 1 && (m.balls >= maxBalls || m.wkts >= 10)) {
+    m.target = m.runs + 1;
+    m.innings = 2;
+    m.battingIdx = 1;
+    m.runs = 0; m.wkts = 0; m.balls = 0;
+    m.logs.unshift(`🏁 Innings Break! Target: ${m.target}`);
+  } else if (m.innings === 2 && (m.runs >= m.target || m.balls >= maxBalls || m.wkts >= 10)) {
+    const winner = m.runs >= m.target ? state.players[1].name : state.players[0].name;
+    m.lastText = `🏆 MATCH OVER! ${winner} WINS!`;
+    m.logs.unshift(m.lastText);
   }
-  const box=document.getElementById('matchLog');
-  box.innerHTML=`<div class="log-item">${Math.floor((balls-1)/6)}.${(balls-1)%6+1}: <b>${label}</b> (${chosenBat} vs ${chosenBowl})</div>`+box.innerHTML;
-  chosenBat=null; chosenBowl=null;
-  document.getElementById('batStatus').textContent='Choose your shot...';
-  document.getElementById('bowlStatus').textContent='Choose your delivery...';
-  if (balls%6===0) renderBowlingButtons();
-  checkInningsEnd(); updateMatchUI();
 }
-function checkInningsEnd() {
-  const maxBalls = totalOvers*6;
-  if (innings===1 && (balls>=maxBalls || wickets>=10)) {
-    target=runs+1; innings=2; battingIdx=1; bowlingIdx=0; runs=0; wickets=0; balls=0;
-    renderBowlingButtons();
-  } else if (innings===2 && (runs>=target || balls>=maxBalls || wickets>=10)) {
-    const win = runs>=target ? playersState[battingIdx].team : playersState[bowlingIdx].team;
-    document.getElementById('matchWinnerText').textContent = `🏆 ${win} WINS THE MATCH!`;
-    document.getElementById('matchResultBox').classList.remove('hidden');
-  }
-}
-function updateMatchUI() {
-  const batTeam = playersState[battingIdx].team, bowlTeam = playersState[bowlingIdx].team;
-  document.getElementById('tvScore').textContent = `${batTeam} ${runs}/${wickets} (${Math.floor(balls/6)}.${balls%6}/${totalOvers})`;
-  document.getElementById('tvTarget').textContent = target ? `TARGET: ${target}` : '1ST INNINGS';
-  document.getElementById('tvMatchup').textContent = `${currentBowlerType} vs ${batTeam}`;
+
+function renderMatch() {
+  const m = state.match;
+  const ovStr = `${Math.floor(m.balls / 6)}.${m.balls % 6}`;
+  document.getElementById('matchInningsLabel').textContent = `${m.innings === 1 ? '1st' : '2nd'} Innings • ${state.players[m.battingIdx].name} Batting`;
+  document.getElementById('matchScore').textContent = `${m.runs} / ${m.wkts} (${ovStr} ov)`;
+  document.getElementById('targetLabel').textContent = m.target ? `Target: ${m.target}` : `Overs: ${state.overs}`;
+  document.getElementById('lastBallBadge').textContent = m.lastText;
+  document.getElementById('turnLabel').textContent =
+    (m.chosenBowl ? 'Bowl ✅ ' : 'Bowl ⏳ ') + ' | ' + (m.chosenBat ? 'Bat ✅' : 'Bat ⏳');
+  document.getElementById('matchLog').innerHTML = m.logs.slice(0, 30).map(l => `<div style="padding:3px 0;border-bottom:1px solid #0f172a;">${l}</div>`).join('');
 }
 
-// Broadcast Canvas Renderer (Cricket 26-inspired camera framing)
-function drawBroadcast() {
-  const c = document.getElementById('stadiumCanvas'), ctx = c.getContext('2d');
-  const batTeam = TEAMS.find(t=>t.id===playersState[battingIdx].team)||TEAMS[0];
-  const bowlTeam = TEAMS.find(t=>t.id===playersState[bowlingIdx].team)||TEAMS[1];
+// === 3D STADIUM ENGINE (Three.js) ===
+let scene3d, camera3d, renderer3d, ballMesh, batPivot, stumpsGroup = [], bowlerMesh;
+let ballAnim = null, camMode = 'broadcast', shakeTime = 0;
 
-  // Stadium stands & crowd
-  ctx.fillStyle = '#0f172a'; ctx.fillRect(0,0,1080,150);
-  for (let i=0;i<240;i++) {
-    ctx.fillStyle = ['#f59e0b','#ef4444','#3b82f6','#10b981','#f8fafc'][i%5];
-    ctx.fillRect((i*47)%1080, 12 + (i*19)%120, 6, 6);
+function init3DStadium() {
+  const host = document.getElementById('threeStage');
+  if (!host || renderer3d) return;
+
+  scene3d = new THREE.Scene();
+  scene3d.background = new THREE.Color(0x061021);
+  scene3d.fog = new THREE.FogExp2(0x061021, 0.012);
+
+  camera3d = new THREE.PerspectiveCamera(50, host.clientWidth / host.clientHeight, 0.1, 200);
+  camera3d.position.set(0, 10.5, 23);
+
+  renderer3d = new THREE.WebGLRenderer({ antialias: true });
+  renderer3d.setSize(host.clientWidth, host.clientHeight);
+  renderer3d.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  host.innerHTML = '';
+  host.appendChild(renderer3d.domElement);
+
+  scene3d.add(new THREE.AmbientLight(0xffffff, 0.9));
+  const dirLight = new THREE.DirectionalLight(0xfff4d6, 1.35);
+  dirLight.position.set(18, 30, 12);
+  scene3d.add(dirLight);
+
+  const field = new THREE.Mesh(
+    new THREE.CircleGeometry(38, 48),
+    new THREE.MeshStandardMaterial({ color: 0x15803d, roughness: 0.85 })
+  );
+  field.rotation.x = -Math.PI / 2;
+  scene3d.add(field);
+
+  const rope = new THREE.Mesh(
+    new THREE.RingGeometry(33.5, 34.1, 64),
+    new THREE.MeshBasicMaterial({ color: 0xf8fafc, side: THREE.DoubleSide })
+  );
+  rope.rotation.x = -Math.PI / 2;
+  rope.position.y = 0.05;
+  scene3d.add(rope);
+
+  const pitch = new THREE.Mesh(
+    new THREE.BoxGeometry(3.2, 0.08, 20),
+    new THREE.MeshStandardMaterial({ color: 0xd6b57c })
+  );
+  pitch.position.y = 0.04;
+  scene3d.add(pitch);
+
+  stumpsGroup = [];
+  [-0.35, 0, 0.35].forEach((x) => {
+    const s = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.06, 0.06, 1.4, 8),
+      new THREE.MeshStandardMaterial({ color: 0xffffff })
+    );
+    s.position.set(x, 0.7, 9.2);
+    scene3d.add(s);
+    stumpsGroup.push(s);
+  });
+
+  bowlerMesh = new THREE.Group();
+  const bBody = new THREE.Mesh(new THREE.BoxGeometry(1.1, 2.3, 0.7), new THREE.MeshStandardMaterial({ color: 0x1d4ed8 }));
+  bBody.position.y = 1.4;
+  const bHead = new THREE.Mesh(new THREE.SphereGeometry(0.45, 12, 12), new THREE.MeshStandardMaterial({ color: 0xfde68a }));
+  bHead.position.y = 2.95;
+  bowlerMesh.add(bBody, bHead);
+  bowlerMesh.position.set(0, 0, -11);
+  scene3d.add(bowlerMesh);
+
+  const batter = new THREE.Group();
+  const pBody = new THREE.Mesh(new THREE.BoxGeometry(1.15, 2.3, 0.75), new THREE.MeshStandardMaterial({ color: 0xfacc15 }));
+  pBody.position.y = 1.4;
+  const pHead = new THREE.Mesh(new THREE.SphereGeometry(0.46, 12, 12), new THREE.MeshStandardMaterial({ color: 0x1e293b }));
+  pHead.position.y = 2.95;
+  batter.add(pBody, pHead);
+  batter.position.set(1.1, 0, 8.2);
+  scene3d.add(batter);
+
+  batPivot = new THREE.Group();
+  batPivot.position.set(0.65, 1.8, 8.4);
+  const batBlade = new THREE.Mesh(new THREE.BoxGeometry(0.32, 2.4, 0.14), new THREE.MeshStandardMaterial({ color: 0xeab308 }));
+  batBlade.position.y = -1.1;
+  batPivot.add(batBlade);
+  scene3d.add(batPivot);
+
+  ballMesh = new THREE.Mesh(
+    new THREE.SphereGeometry(0.22, 12, 12),
+    new THREE.MeshStandardMaterial({ color: 0xdc2626, roughness: 0.3 })
+  );
+  ballMesh.position.set(0, 2.2, -10);
+  scene3d.add(ballMesh);
+
+  animate3D();
+}
+
+function trigger3DBallAnim({ tactic, shot, outcome, isWkt }) {
+  init3DStadium();
+  stumpsGroup.forEach((s, i) => {
+    s.position.set((i - 1) * 0.35, 0.7, 9.2);
+    s.rotation.set(0, 0, 0);
+  });
+  ballAnim = { t: 0, tactic, shot, outcome, isWkt };
+  if (isWkt) shakeTime = 0.45;
+}
+
+function setCamMode(mode) { camMode = mode; }
+
+function animate3D() {
+  requestAnimationFrame(animate3D);
+  if (!renderer3d) return;
+
+  if (ballAnim) {
+    ballAnim.t += 0.022;
+    const t = Math.min(ballAnim.t, 1);
+    const runT = Math.min(t * 2, 1);
+    bowlerMesh.position.z = -17 + runT * 6.5;
+
+    if (t < 0.55) {
+      const p = t / 0.55;
+      const swing = ballAnim.tactic?.includes('Swing') ? Math.sin(p * Math.PI) * 1.1 : 0;
+      const bounceY = ballAnim.tactic === 'Yorker' ? 0.25 : (ballAnim.tactic === 'Bouncer' ? 2.4 : 0.75);
+      ballMesh.position.set(swing, Math.max(0.22, bounceY * (1 - p * 0.4)), -10 + p * 18.5);
+      batPivot.rotation.z = 0.2;
+    } else {
+      const p = (t - 0.55) / 0.45;
+      batPivot.rotation.z = -1.35 * Math.sin(p * Math.PI);
+      if (ballAnim.isWkt) {
+        ballMesh.position.set(0, 0.9, 9.4 + p * 3);
+        stumpsGroup.forEach((s, idx) => {
+          s.position.y = 0.7 + p * 2.2;
+          s.position.x += (idx - 1) * 0.14;
+          s.rotation.z = (idx - 1) * p * 1.4;
+        });
+      } else {
+        const dist = ballAnim.outcome === 6 ? 34 : (ballAnim.outcome === 4 ? 28 : 14);
+        const arcH = ballAnim.outcome === 6 ? 11 : (ballAnim.outcome === 4 ? 3.5 : 1.4);
+        ballMesh.position.set(
+          Math.sin(p * 1.6) * (dist * 0.55),
+          0.3 + Math.sin(p * Math.PI) * arcH,
+          8.5 - p * dist
+        );
+      }
+    }
+    if (t >= 1) ballAnim = null;
   }
-  // Outfield
-  const grad = ctx.createLinearGradient(0,145,0,460);
-  grad.addColorStop(0,'#15803d'); grad.addColorStop(1,'#166534');
-  ctx.fillStyle = grad; ctx.fillRect(0,145,1080,315);
-  // Pitch
-  ctx.fillStyle = '#d6b57c';
-  ctx.beginPath(); ctx.moveTo(410,460); ctx.lineTo(670,460); ctx.lineTo(595,210); ctx.lineTo(485,210); ctx.closePath(); ctx.fill();
-  // Stumps
-  ctx.fillStyle = '#f8fafc';
-  [495,538,582].forEach(x=>ctx.fillRect(x,212,6,46));
 
-  // Bowler (celebration arms raised on wicket, like reference #93)
-  const armLift = animState.celebr ? -34 : 0;
-  ctx.fillStyle = bowlTeam.color; ctx.fillRect(512, 165, 56, 72);
-  ctx.fillStyle = '#fde68a'; ctx.beginPath(); ctx.arc(540, 148, 18, 0, Math.PI*2); ctx.fill();
-  ctx.strokeStyle = bowlTeam.color; ctx.lineWidth = 10;
-  ctx.beginPath(); ctx.moveTo(512,182); ctx.lineTo(475,205+armLift); ctx.moveTo(568,182); ctx.lineTo(605,205+armLift); ctx.stroke();
-  ctx.fillStyle = '#fff'; ctx.font = 'bold 18px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('93', 540, 206);
+  if (camMode === 'bowler') camera3d.position.lerp(new THREE.Vector3(0, 6, -23), 0.08);
+  else if (camMode === 'drone') camera3d.position.lerp(new THREE.Vector3(18, 22, 18), 0.08);
+  else camera3d.position.lerp(new THREE.Vector3(0, 10.5, 23), 0.08);
 
-  // Batter & Wicketkeeper broadcast foreground
-  ctx.fillStyle = batTeam.color; ctx.fillRect(650, 260, 74, 140);
-  ctx.fillStyle = '#1e293b'; ctx.beginPath(); ctx.arc(687, 236, 23, 0, Math.PI*2); ctx.fill();
-  // Bat swing
-  ctx.save(); ctx.translate(650, 320); ctx.rotate(animState.t>0 ? -0.9 : -0.25);
-  ctx.fillStyle = '#eab308'; ctx.fillRect(-14, -95, 22, 100); ctx.restore();
-
-  // Keeper
-  ctx.fillStyle = bowlTeam.color; ctx.fillRect(365, 290, 62, 115);
-  ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.arc(396, 268, 20, 0, Math.PI*2); ctx.fill();
-
-  // Ball & Event Banner
-  if (animState.t > 0) {
-    ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(animState.ballX, animState.ballY, 9, 0, Math.PI*2); ctx.fill();
-    ctx.fillStyle = 'rgba(0,0,0,0.75)'; ctx.fillRect(310, 175, 460, 64);
-    ctx.fillStyle = animState.eventColor; ctx.font = '900 38px sans-serif'; ctx.fillText(animState.eventText, 540, 220);
-    animState.t = Math.max(0, animState.t - 0.02);
+  if (shakeTime > 0) {
+    camera3d.position.x += (Math.random() - 0.5) * 0.9;
+    camera3d.position.y += (Math.random() - 0.5) * 0.9;
+    shakeTime = Math.max(0, shakeTime - 0.02);
   }
-  requestAnimationFrame(drawBroadcast);
+  camera3d.lookAt(0, 1.5, -2);
+  renderer3d.render(scene3d, camera3d);
+}
+
+// Auto-fill invite room code from URL
+const params = new URLSearchParams(location.search);
+if (params.get('room')) {
+  document.getElementById('joinCodeInput').value = params.get('room').toUpperCase();
 }
 </script>
 </body>
