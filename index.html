@@ -218,26 +218,125 @@ const TEAMS = [
 ];
 
 const PLAYERS = [
-  { name:'Virat Kohli', jersey:18, team:'RCB', role:'BAT', style:'RHB • Anchor', base:2, bowlType:null, photo:'' },
-  { name:'Rohit Sharma', jersey:45, team:'MI', role:'BAT', style:'RHB • Hitman', base:2, bowlType:null, photo:'' },
+  // === CSK (Chennai Super Kings) ===
   { name:'MS Dhoni (Legend)', jersey:7, team:'CSK', role:'WK', style:'RHB • Finisher', base:2, bowlType:null, photo:'' },
-  { name:'Jasprit Bumrah', jersey:93, team:'MI', role:'BOWL', style:'Right-Arm Fast', base:2, bowlType:'PACE', photo:'' },
-  { name:'Hardik Pandya', jersey:33, team:'PBKS', role:'AR', style:'RHB • Fast Medium', base:2, bowlType:'PACE', photo:'' },
-  { name:'Ravindra Jadeja', jersey:8, team:'RR', role:'AR', style:'LHB • Left-Arm Spin', base:2, bowlType:'SPIN', photo:'' },
   { name:'Ruturaj Gaikwad', jersey:31, team:'CSK', role:'BAT', style:'RHB • Opener', base:2, bowlType:null, photo:'' },
   { name:'Sanju Samson', jersey:11, team:'CSK', role:'WK', style:'RHB • Captain', base:2, bowlType:null, photo:'' },
+  { name:'Shivam Dube', jersey:25, team:'CSK', role:'AR', style:'LHB • Medium', base:1.5, bowlType:'PACE', photo:'' },
+  { name:'Noor Ahmad', jersey:15, team:'CSK', role:'BOWL', style:'Left-Arm Wrist Spin', base:1.5, bowlType:'SPIN', photo:'' },
+  { name:'Khaleel Ahmed', jersey:13, team:'CSK', role:'BOWL', style:'Left-Arm Fast', base:1.5, bowlType:'PACE', photo:'' },
+  { name:'Ravichandran Ashwin', jersey:99, team:'CSK', role:'AR', style:'Off Spin', base:1.5, bowlType:'SPIN', photo:'' },
+  { name:'Devon Conway', jersey:88, team:'CSK', role:'BAT', style:'LHB • Anchor', base:1.5, bowlType:null, photo:'' },
+  { name:'Rahul Tripathi', jersey:52, team:'CSK', role:'BAT', style:'RHB • Top Order', base:1, bowlType:null, photo:'' },
+  { name:'Anshul Kamboj', jersey:27, team:'CSK', role:'BOWL', style:'Right-Arm Medium', base:1, bowlType:'PACE', photo:'' },
+
+  // === RCB (Royal Challengers Bengaluru) ===
+  { name:'Virat Kohli', jersey:18, team:'RCB', role:'BAT', style:'RHB • Anchor', base:2, bowlType:null, photo:'' },
+  { name:'Rajat Patidar', jersey:97, team:'RCB', role:'BAT', style:'RHB • Middle Order', base:1.5, bowlType:null, photo:'' },
+  { name:'Josh Hazlewood', jersey:38, team:'RCB', role:'BOWL', style:'Right-Arm Fast', base:2, bowlType:'PACE', photo:'' },
+  { name:'Phil Salt', jersey:61, team:'RCB', role:'WK', style:'RHB • Opener', base:1.5, bowlType:null, photo:'' },
+  { name:'Liam Livingstone', jersey:23, team:'RCB', role:'AR', style:'RHB • Spin/Pace', base:1.5, bowlType:'SPIN', photo:'' },
+  { name:'Krunal Pandya', jersey:24, team:'RCB', role:'AR', style:'LHB • Left-Arm Spin', base:1.5, bowlType:'SPIN', photo:'' },
+  { name:'Bhuvneshwar Kumar', jersey:15, team:'RCB', role:'BOWL', style:'Swing Fast', base:1.5, bowlType:'PACE', photo:'' },
+  { name:'Jitesh Sharma', jersey:72, team:'RCB', role:'WK', style:'RHB • Finisher', base:1, bowlType:null, photo:'' },
+  { name:'Yash Dayal', jersey:10, team:'RCB', role:'BOWL', style:'Left-Arm Fast', base:1, bowlType:'PACE', photo:'' },
+  { name:'Tim David', jersey:42, team:'RCB', role:'BAT', style:'RHB • Power', base:1, bowlType:null, photo:'' },
+
+  // === MI (Mumbai Indians) ===
+  { name:'Rohit Sharma', jersey:45, team:'MI', role:'BAT', style:'RHB • Hitman', base:2, bowlType:null, photo:'' },
+  { name:'Jasprit Bumrah', jersey:93, team:'MI', role:'BOWL', style:'Right-Arm Fast', base:2, bowlType:'PACE', photo:'' },
   { name:'Suryakumar Yadav', jersey:63, team:'MI', role:'BAT', style:'RHB • 360 Batter', base:2, bowlType:null, photo:'' },
   { name:'Arshdeep Singh', jersey:2, team:'MI', role:'BOWL', style:'Left-Arm Fast', base:2, bowlType:'PACE', photo:'' },
-  { name:'Shubman Gill', jersey:77, team:'GT', role:'BAT', style:'RHB • Opener', base:2, bowlType:null, photo:'' },
-  { name:'Rashid Khan', jersey:19, team:'GT', role:'BOWL', style:'Leg Spin', base:2, bowlType:'SPIN', photo:'' },
-  { name:'KL Rahul', jersey:1, team:'DC', role:'WK', style:'RHB • Classic', base:2, bowlType:null, photo:'' },
-  { name:'Rishabh Pant', jersey:17, team:'DC', role:'WK', style:'LHB • Striker', base:2, bowlType:null, photo:'' },
-  { name:'Yashasvi Jaiswal', jersey:64, team:'RR', role:'BAT', style:'LHB • Aggressive', base:2, bowlType:null, photo:'' },
   { name:'Matheesha Pathirana', jersey:99, team:'MI', role:'BOWL', style:'Slinga Fast', base:2, bowlType:'PACE', photo:'' },
+  { name:'Tilak Varma', jersey:9, team:'MI', role:'BAT', style:'LHB • Anchor', base:1.5, bowlType:null, photo:'' },
+  { name:'Mitchell Santner', jersey:74, team:'MI', role:'AR', style:'Left-Arm Spin', base:1.5, bowlType:'SPIN', photo:'' },
+  { name:'Trent Boult', jersey:18, team:'MI', role:'BOWL', style:'Left-Arm Swing', base:1.5, bowlType:'PACE', photo:'' },
+  { name:'Deepak Chahar', jersey:90, team:'MI', role:'BOWL', style:'Swing Medium', base:1.5, bowlType:'PACE', photo:'' },
+  { name:'Ryan Rickelton', jersey:44, team:'MI', role:'WK', style:'LHB • Opener', base:1, bowlType:null, photo:'' },
+
+  // === KKR (Kolkata Knight Riders) ===
   { name:'Sunil Narine', jersey:74, team:'KKR', role:'AR', style:'Mystery Spin', base:2, bowlType:'SPIN', photo:'' },
   { name:'Varun Chakaravarthy', jersey:29, team:'KKR', role:'BOWL', style:'Mystery Spin', base:2, bowlType:'SPIN', photo:'' },
   { name:'Ben Stokes', jersey:55, team:'KKR', role:'AR', style:'LHB • Fast', base:2, bowlType:'PACE', photo:'' },
-  { name:'Abhishek Sharma', jersey:4, team:'SRH', role:'AR', style:'LHB • Power Hitter', base:2, bowlType:'SPIN', photo:'' }
+  { name:'Rinku Singh', jersey:35, team:'KKR', role:'BAT', style:'LHB • Finisher', base:1.5, bowlType:null, photo:'' },
+  { name:'Andre Russell', jersey:12, team:'KKR', role:'AR', style:'RHB • Fast', base:2, bowlType:'PACE', photo:'' },
+  { name:'Venkatesh Iyer', jersey:25, team:'KKR', role:'AR', style:'LHB • Medium', base:1.5, bowlType:'PACE', photo:'' },
+  { name:'Quinton de Kock', jersey:12, team:'KKR', role:'WK', style:'LHB • Opener', base:1.5, bowlType:null, photo:'' },
+  { name:'Anrich Nortje', jersey:20, team:'KKR', role:'BOWL', style:'Express Pace', base:1.5, bowlType:'PACE', photo:'' },
+  { name:'Harshit Rana', jersey:22, team:'KKR', role:'BOWL', style:'Right-Arm Fast', base:1, bowlType:'PACE', photo:'' },
+  { name:'Angkrish Raghuvanshi', jersey:23, team:'KKR', role:'BAT', style:'RHB • Top Order', base:1, bowlType:null, photo:'' },
+
+  // === SRH (Sunrisers Hyderabad) ===
+  { name:'Abhishek Sharma', jersey:4, team:'SRH', role:'AR', style:'LHB • Power Hitter', base:2, bowlType:'SPIN', photo:'' },
+  { name:'Pat Cummins', jersey:30, team:'SRH', role:'BOWL', style:'Right-Arm Fast', base:2, bowlType:'PACE', photo:'' },
+  { name:'Travis Head', jersey:62, team:'SRH', role:'BAT', style:'LHB • Attacking', base:2, bowlType:null, photo:'' },
+  { name:'Heinrich Klaasen', jersey:45, team:'SRH', role:'WK', style:'RHB • Finisher', base:2, bowlType:null, photo:'' },
+  { name:'Nitish Kumar Reddy', jersey:8, team:'SRH', role:'AR', style:'RHB • Medium', base:1.5, bowlType:'PACE', photo:'' },
+  { name:'Mohammed Shami', jersey:11, team:'SRH', role:'BOWL', style:'Seam Fast', base:1.5, bowlType:'PACE', photo:'' },
+  { name:'Harshal Patel', jersey:9, team:'SRH', role:'BOWL', style:'Death Medium', base:1.5, bowlType:'PACE', photo:'' },
+  { name:'Adam Zampa', jersey:63, team:'SRH', role:'BOWL', style:'Leg Spin', base:1.5, bowlType:'SPIN', photo:'' },
+  { name:'Ishan Kishan', jersey:23, team:'SRH', role:'WK', style:'LHB • Opener', base:1.5, bowlType:null, photo:'' },
+  { name:'Rahul Chahar', jersey:28, team:'SRH', role:'BOWL', style:'Leg Spin', base:1, bowlType:'SPIN', photo:'' },
+
+  // === GT (Gujarat Titans) ===
+  { name:'Shubman Gill', jersey:77, team:'GT', role:'BAT', style:'RHB • Opener', base:2, bowlType:null, photo:'' },
+  { name:'Rashid Khan', jersey:19, team:'GT', role:'BOWL', style:'Leg Spin', base:2, bowlType:'SPIN', photo:'' },
+  { name:'Sai Sudharsan', jersey:23, team:'GT', role:'BAT', style:'LHB • Anchor', base:1.5, bowlType:null, photo:'' },
+  { name:'Jos Buttler', jersey:63, team:'GT', role:'WK', style:'RHB • Finisher', base:2, bowlType:null, photo:'' },
+  { name:'Kagiso Rabada', jersey:25, team:'GT', role:'BOWL', style:'Express Pace', base:2, bowlType:'PACE', photo:'' },
+  { name:'Mohammed Siraj', jersey:73, team:'GT', role:'BOWL', style:'Right-Arm Fast', base:1.5, bowlType:'PACE', photo:'' },
+  { name:'Washington Sundar', jersey:5, team:'GT', role:'AR', style:'Off Spin', base:1.5, bowlType:'SPIN', photo:'' },
+  { name:'Shahrukh Khan', jersey:35, team:'GT', role:'AR', style:'RHB • Finisher', base:1, bowlType:'SPIN', photo:'' },
+  { name:'Prasidh Krishna', jersey:24, team:'GT', role:'BOWL', style:'Bounce Pace', base:1, bowlType:'PACE', photo:'' },
+  { name:'Glenn Phillips', jersey:33, team:'GT', role:'AR', style:'RHB • Part-Time Spin', base:1.5, bowlType:'SPIN', photo:'' },
+
+  // === DC (Delhi Capitals) ===
+  { name:'KL Rahul', jersey:1, team:'DC', role:'WK', style:'RHB • Classic', base:2, bowlType:null, photo:'' },
+  { name:'Rishabh Pant', jersey:17, team:'DC', role:'WK', style:'LHB • Striker', base:2, bowlType:null, photo:'' },
+  { name:'Axar Patel', jersey:20, team:'DC', role:'AR', style:'Left-Arm Spin', base:2, bowlType:'SPIN', photo:'' },
+  { name:'Mitchell Starc', jersey:56, team:'DC', role:'BOWL', style:'Left-Arm Express', base:2, bowlType:'PACE', photo:'' },
+  { name:'Kuldeep Yadav', jersey:23, team:'DC', role:'BOWL', style:'Chinaman Spin', base:1.5, bowlType:'SPIN', photo:'' },
+  { name:'Tristan Stubbs', jersey:31, team:'DC', role:'BAT', style:'RHB • Power', base:1.5, bowlType:null, photo:'' },
+  { name:'Jake Fraser-McGurk', jersey:22, team:'DC', role:'BAT', style:'RHB • Blitzer', base:1.5, bowlType:null, photo:'' },
+  { name:'T Natarajan', jersey:44, team:'DC', role:'BOWL', style:'Yorker Pace', base:1.5, bowlType:'PACE', photo:'' },
+  { name:'Mukesh Kumar', jersey:49, team:'DC', role:'BOWL', style:'Seam Medium', base:1, bowlType:'PACE', photo:'' },
+  { name:'Ashutosh Sharma', jersey:36, team:'DC', role:'BAT', style:'RHB • Finisher', base:1, bowlType:null, photo:'' },
+
+  // === RR (Rajasthan Royals) ===
+  { name:'Ravindra Jadeja', jersey:8, team:'RR', role:'AR', style:'LHB • Left-Arm Spin', base:2, bowlType:'SPIN', photo:'' },
+  { name:'Yashasvi Jaiswal', jersey:64, team:'RR', role:'BAT', style:'LHB • Aggressive', base:2, bowlType:null, photo:'' },
+  { name:'Dhruv Jurel', jersey:21, team:'RR', role:'WK', style:'RHB • Middle Order', base:1.5, bowlType:null, photo:'' },
+  { name:'Jofra Archer', jersey:22, team:'RR', role:'BOWL', style:'Express Pace', base:2, bowlType:'PACE', photo:'' },
+  { name:'Sandeep Sharma', jersey:66, team:'RR', role:'BOWL', style:'Swing Medium', base:1, bowlType:'PACE', photo:'' },
+  { name:'Shimron Hetmyer', jersey:2, team:'RR', role:'BAT', style:'LHB • Finisher', base:1.5, bowlType:null, photo:'' },
+  { name:'Maheesh Theekshana', jersey:61, team:'RR', role:'BOWL', style:'Mystery Spin', base:1.5, bowlType:'SPIN', photo:'' },
+  { name:'Wanindu Hasaranga', jersey:49, team:'RR', role:'AR', style:'Leg Spin', base:1.5, bowlType:'SPIN', photo:'' },
+  { name:'Tushar Deshpande', jersey:51, team:'RR', role:'BOWL', style:'Right-Arm Pace', base:1, bowlType:'PACE', photo:'' },
+  { name:'Nitish Rana', jersey:27, team:'RR', role:'BAT', style:'LHB • Top Order', base:1, bowlType:null, photo:'' },
+
+  // === PBKS (Punjab Kings) ===
+  { name:'Hardik Pandya', jersey:33, team:'PBKS', role:'AR', style:'RHB • Fast Medium', base:2, bowlType:'PACE', photo:'' },
+  { name:'Shreyas Iyer', jersey:41, team:'PBKS', role:'BAT', style:'RHB • Captain', base:2, bowlType:null, photo:'' },
+  { name:'Yuzvendra Chahal', jersey:3, team:'PBKS', role:'BOWL', style:'Leg Spin', base:2, bowlType:'SPIN', photo:'' },
+  { name:'Glenn Maxwell', jersey:32, team:'PBKS', role:'AR', style:'Off Spin', base:1.5, bowlType:'SPIN', photo:'' },
+  { name:'Marcus Stoinis', jersey:17, team:'PBKS', role:'AR', style:'RHB • Medium', base:1.5, bowlType:'PACE', photo:'' },
+  { name:'Marco Jansen', jersey:70, team:'PBKS', role:'AR', style:'Left-Arm Pace', base:1.5, bowlType:'PACE', photo:'' },
+  { name:'Lockie Ferguson', jersey:12, team:'PBKS', role:'BOWL', style:'Express Pace', base:1.5, bowlType:'PACE', photo:'' },
+  { name:'Prabhsimran Singh', jersey:40, team:'PBKS', role:'WK', style:'RHB • Opener', base:1, bowlType:null, photo:'' },
+  { name:'Shashank Singh', jersey:8, team:'PBKS', role:'BAT', style:'RHB • Finisher', base:1, bowlType:null, photo:'' },
+  { name:'Harpreet Brar', jersey:95, team:'PBKS', role:'BOWL', style:'Left-Arm Spin', base:1, bowlType:'SPIN', photo:'' },
+
+  // === LSG (Lucknow Super Giants) ===
+  { name:'Nicholas Pooran', jersey:29, team:'LSG', role:'WK', style:'LHB • Power Hitter', base:2, bowlType:null, photo:'' },
+  { name:'Mayank Yadav', jersey:34, team:'LSG', role:'BOWL', style:'155+ Pace', base:1.5, bowlType:'PACE', photo:'' },
+  { name:'Ravi Bishnoi', jersey:56, team:'LSG', role:'BOWL', style:'Googly Spin', base:1.5, bowlType:'SPIN', photo:'' },
+  { name:'Aiden Markram', jersey:4, team:'LSG', role:'AR', style:'Off Spin', base:1.5, bowlType:'SPIN', photo:'' },
+  { name:'Mitchell Marsh', jersey:8, team:'LSG', role:'AR', style:'RHB • Medium', base:1.5, bowlType:'PACE', photo:'' },
+  { name:'David Miller', jersey:10, team:'LSG', role:'BAT', style:'LHB • Finisher', base:1.5, bowlType:null, photo:'' },
+  { name:'Avesh Khan', jersey:6, team:'LSG', role:'BOWL', style:'Right-Arm Pace', base:1.5, bowlType:'PACE', photo:'' },
+  { name:'Shahbaz Ahmed', jersey:21, team:'LSG', role:'AR', style:'Left-Arm Spin', base:1, bowlType:'SPIN', photo:'' },
+  { name:'Ayush Badoni', jersey:48, team:'LSG', role:'BAT', style:'RHB • Middle Order', base:1, bowlType:null, photo:'' },
+  { name:'Akash Deep', jersey:14, team:'LSG', role:'BOWL', style:'Seam Pace', base:1, bowlType:'PACE', photo:'' }
 ];
 
 const PACE_TACTICS = [
@@ -289,6 +388,14 @@ function showScreen(id, badge) {
 }
 
 // PeerJS Room
+  const PEER_CONFIG = {
+  config: {
+    iceServers: [
+      { urls: 'stun:stun.l.google.com:19302' },
+      { urls: 'stun:stun1.l.google.com:19302' }
+    ]
+  }
+};
 function genCode(){ return Array.from({length:6},()=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.floor(Math.random()*32)]).join(''); }
 function hostOnlineRoom() {
   mode='online'; isHost=true; myIdx=0;
@@ -298,8 +405,12 @@ function hostOnlineRoom() {
   const code = genCode();
   document.getElementById('hostInfo').classList.remove('hidden');
   document.getElementById('roomCodeDisplay').textContent = code;
-  peer = new Peer('IPL2027-' + code);
+  peer = new Peer('IPL2027-' + code, PEER_CONFIG);
   peer.on('open', ()=> document.getElementById('connStatus').textContent = 'Room ready! Share invite link.');
+  peer.on('error', (err) => {
+  document.getElementById('connStatus').textContent = 'Peer error: ' + err.type;
+  alert('Host error: ' + err.type);
+});
   peer.on('connection', c => {
     conn = c; conn.on('data', handleNet);
     conn.on('open', ()=>{
@@ -322,9 +433,11 @@ function joinOnlineRoom() {
   mode='online'; isHost=false; myIdx=1;
   playersState[1].name = document.getElementById('playerName').value || 'Guest';
   playersState[1].team = document.getElementById('teamSelect').value;
-  peer = new Peer();
+  peer = new Peer(PEER_CONFIG);
+  peer.on('error', (err) => alert('Join error: ' + err.type));
   peer.on('open', ()=> {
-    conn = peer.connect('IPL2027-' + code);
+    conn = peer.connect('IPL2027-' + code, { reliable: true });
+    conn.on('error', (err) => alert('Conn error: ' + err.type));
     conn.on('open', ()=> conn.send({ type:'JOIN_INFO', p1:playersState[1] }));
     conn.on('data', handleNet);
   });
